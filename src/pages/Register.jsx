@@ -23,7 +23,7 @@ const handleRegister=async()=>{
         alert(res.data.message)
         navigate("/")
     } catch (error) {
-        setError(error.response?.data?.error||"registeration failed")
+        setError("registeration failed")
     }
 }
   return (

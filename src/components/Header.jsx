@@ -4,7 +4,8 @@ const Header = () => {
     <div>
         <h2>Employee managamnet</h2>
         <div>
-            <span>{user}</span>
+            <span>{user} </span>
+            
             <button
             onClick={()=>{
                 localStorage.clear();

@@ -11,7 +11,7 @@ export default function Login() {
   const handleLogin = async () => {
     try {
       const res = await API.post(
-        "/api/auth/login", 
+        "/auth/login", 
         {
           mobile_no,
           password,
@@ -20,6 +20,7 @@ export default function Login() {
 
       // store token
       localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", res.data.name)
 
     
       alert("Login successful");
