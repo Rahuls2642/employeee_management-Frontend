@@ -22,56 +22,99 @@ export default function Report() {
 
   return (
     <Layout>
-      <h2>Report</h2>
+      <div className="px-6 py-6 space-y-8">
+        <div>
+          <h1 className="text-2xl font-semibold text-gray-900">Report</h1>
+        </div>
 
-      {/* Filters */}
-      <input
-        type="date"
-        value={startDate}
-        onChange={(e) => setStartDate(e.target.value)}
-      />
+        <div className="flex flex-col md:flex-row gap-4 items-end">
+          <div>
+            <label className="text-sm text-gray-600">Start Date</label>
+            <input
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              className="input"
+            />
+          </div>
 
-      <input
-        type="date"
-        value={endDate}
-        onChange={(e) => setEndDate(e.target.value)}
-      />
+          <div>
+            <label className="text-sm text-gray-600">End Date</label>
+            <input
+              type="date"
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              className="input"
+            />
+          </div>
 
-      <button onClick={fetchReport}>Search</button>
+          <button
+            onClick={() => {
+              setPage(1);
+              fetchReport();
+            }}
+            className="px-6 py-3 rounded-xl bg-black text-white font-medium hover:bg-gray-900 transition"
+          >
+            Search
+          </button>
+        </div>
 
-      <hr />
+        <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 text-gray-600">
+              <tr>
+                <th className="p-4 text-left">Date</th>
+                <th className="p-4 text-left">Total Present</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((item, index) => (
+                <tr key={index} className="border-t hover:bg-gray-50 transition">
+                  <td className="p-4">
+                    {item.attendance_date?.split("T")[0]}
+                  </td>
+                  <td className="p-4 font-medium text-gray-900">
+                    {item.total_present}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-     
-      <table border="1" cellPadding="10">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Total Employee Present</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((item, index) => (
-            <tr key={index}>
-              <td>{item.attendance_date?.split("T")[0]} {" "}</td>
-              <td>{item.total_present}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        <div className="flex items-center gap-4">
+          <button
+            onClick={() => setPage(page - 1)}
+            disabled={page === 1}
+            className="px-4 py-2 border rounded-lg text-sm disabled:opacity-40"
+          >
+            Prev
+          </button>
 
-      <br />
+          <span className="text-sm text-gray-600">Page {page}</span>
 
-      
-      <button onClick={() => setPage(page - 1)} disabled={page === 1}>
-        Prev
-      </button>
+          <button
+            onClick={() => setPage(page + 1)}
+            className="px-4 py-2 border rounded-lg text-sm"
+          >
+            Next
+          </button>
+        </div>
+      </div>
 
-      <span style={{ margin: "10px" }}>Page {page}</span>
-
-      <button onClick={() => setPage(page + 1)}>
-        Next
-      </button>
-      
+      <style>{`
+        .input {
+          padding: 12px 14px;
+          border-radius: 12px;
+          border: 1px solid #e5e7eb;
+          outline: none;
+          transition: all 0.2s;
+        }
+        .input:focus {
+          border-color: black;
+          box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+        }
+      `}</style>
     </Layout>
   );
 }
