@@ -1,39 +1,50 @@
-import axios from 'axios'
-import { useEffect } from 'react'
-import { useState } from 'react'
-import API from "../api/axios.js"
-import Layout from '../Layout.jsx'
+import { useEffect, useState } from "react";
+import API from "../api/axios.js";
+import Layout from "../Layout.jsx";
 
-const Dashboard = () => {
-    const [data,setData]=useState({})
-    useEffect(()=>{
-        API.get("/attendance/dashboard")
-        .then(res=>setData(res.data))
-        .catch(err=>console.log(err))
-    },[])
+export default function Dashboard() {
+  const [data, setData] = useState({});
+
+  useEffect(() => {
+    API.get("/attendance/dashboard")
+      .then((res) => setData(res.data))
+      .catch((err) => console.log(err));
+  }, []);
+
   return (
-    <div>
-        <Layout>
-        <h2>Dashboard</h2>
-         <div style={{ display: "flex", gap: "20px" }}>
-        <div style={{ border: "1px solid #ccc", padding: "20px" }}>
-          <h3>Total Employees</h3>
-          <p>{data.total_employees}</p>
+    <Layout>
+      <div className="px-6 py-6">
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">
+            Dashboard
+          </h1>
+         
         </div>
 
-        <div style={{ border: "1px solid #ccc", padding: "20px" }}>
-          <h3>Total Days</h3>
-          <p>{data.total_days}</p>
-        </div>
 
-        <div style={{ border: "1px solid #ccc", padding: "20px" }}>
-          <h3>Avg Attendance</h3>
-          <p>{data.avg_attendance_per_day}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="bg-white p-5 rounded-2xl border border-gray-100 hover:shadow-md transition-all">
+            <p className="text-sm text-gray-500">Total Employees</p>
+            <h2 className="text-3xl font-semibold text-gray-900 mt-2">
+              {data.total_employees || 0}
+            </h2>
+          </div>
+
+          <div className="bg-white p-5 rounded-2xl border border-gray-100 hover:shadow-md transition-all">
+            <p className="text-sm text-gray-500">Total Days</p>
+            <h2 className="text-3xl font-semibold text-gray-900 mt-2">
+              {data.total_days || 0}
+            </h2>
+          </div>
+
+          <div className="bg-white p-5 rounded-2xl border border-gray-100 hover:shadow-md transition-all">
+            <p className="text-sm text-gray-500">Avg Attendance</p>
+            <h2 className="text-3xl font-semibold text-gray-900 mt-2">
+              {data.avg_attendance_per_day || 0}
+            </h2>
+          </div>
         </div>
       </div>
-      </Layout>
-    </div>
-  )
+    </Layout>
+  );
 }
-
-export default Dashboard
