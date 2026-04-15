@@ -28,39 +28,65 @@ const handleRegister=async()=>{
 }
   return (
    
-    <div>
-        <h2>Register</h2>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-
+    <div className="flex items-center justify-center h-screen bg-gray-100">
+        <div className="w-full max-w-md">
+        <div className="mb-8">
+          <h1 className="text-3xl font-semibold text-gray-900 tracking-tight">
+            Create account
+          </h1>
+        </div>
+        {error && <p className="text-sm text-red-500 mb-4" >{error}</p>}
+    <div className='space-y-5'>
+      <div>
+        <label className="text-sm text-gray-600 mb-1 block">
+              Full Name
+            </label>
       <input
+      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl"
         type="text"
         placeholder="Name"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
-      <br /><br />
+     </div>
 
+<div>
+              <label className="text-sm text-gray-600 mb-1 block">
+              Mobile Number
+            </label>
       <input
+       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl"
         type="text"
         placeholder="Mobile Number"
         value={mobile_no}
         onChange={(e) => setMobile(e.target.value)}
       />
-      <br /><br />
+     </div>
 
+     <div>
+      <label className="text-sm text-gray-600 mb-1 block">
+              Password
+            </label>
       <input
+      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl"
         type="password"
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <br /><br />
+      </div>
 
-      <button onClick={handleRegister}>Register</button>
+      <button
+      className="w-full py-3 rounded-xl bg-black text-white font-medium hover:bg-gray-900"
+       onClick={handleRegister}>Register</button>
 
-      <br /><br />
-      <button onClick={() => navigate("/")}>Go to Login</button>
+     
+      <button
+      className="w-full py-3 rounded-xl border border-gray-200 text-gray-700 font-medium hover:bg-gray-50"
+      onClick={() => navigate("/")}>Go to Login</button>
 
+    </div>
+    </div>
     </div>
   )
 }
