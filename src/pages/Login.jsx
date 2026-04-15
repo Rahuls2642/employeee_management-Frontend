@@ -32,28 +32,57 @@ export default function Login() {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Login</h2>
+    
+    <div className="flex items-center justify-center h-screen bg-gray-100">
+      <div className="w-full max-w-md">
+        <div className="mb-8">
+          <h1 className="text-3xl font-semibold text-gray-900 tracking-tight">
+            Welcome back
+          </h1>
+          <p className="text-gray-500 text-sm mt-1">
+            Enter your details to continue
+          </p>
+        </div>
 
+     <div className="space-y-5">
+      <div>
+            <label className="text-sm text-gray-600 mb-1 block">
+              Mobile Number
+            </label>
       <input
+      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl"
         type="text"
         placeholder="Mobile Number"
         value={mobile_no}
         onChange={(e) => setMobile(e.target.value)}
       />
-      <br /><br />
-
+     
+      </div>
+      
+      
+      <div>
+        <label className="text-sm text-gray-600 mb-1 block">
+              Password
+            </label>
       <input
+      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl"
         type="password"
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <br /><br />
+      </div>
+  
 
-      <button onClick={handleLogin}>Login</button>
-      <br /><br />
-      <button onClick={() => navigate("/register")}>Register new users</button>
+      <button 
+      className="w-full py-3 rounded-xl bg-black text-white font-medium hover:bg-gray-900"
+      onClick={handleLogin}>Login</button>
+     
+      <button 
+      className="w-full py-3 rounded-xl border border-gray-200 text-gray-700 font-medium hover:bg-gray-50"
+      onClick={() => navigate("/register")}>Register new users</button>
     </div>
+     </div>
+     </div>
   );
 }
